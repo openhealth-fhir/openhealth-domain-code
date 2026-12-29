@@ -53,3 +53,15 @@ python3 scripts/import_loinc.py Loinc.csv 2.83 --map MapTo.csv --translation ko-
 선택 인수는 생략할 수 있다. 입력은 UTF-8 CSV다. 원본 필수 열은 LOINC_NUM, STATUS, LONG_COMMON_NAME이다. 번역은 LOINC_NUM, LONG_COMMON_NAME, 과거 명칭은 LOINC_NUM, LANGUAGE, LABEL, 교체 후보는 LOINC, MAP_TO를 사용한다. 관련어는 동의어로 승격하지 않는다. 과거 배포본에서 사라진 코드는 그 배포본도 가져와야 조회할 수 있다. 버전 간 교체는 대상 판을 먼저 가져오고 이전 판 입력 시 --map-target-version을 사용한다. 두 판 모두 -PloincReleases=2.82,2.83처럼 지정한다.
 
 local-releases는 Git에서 제외된다. 명시적으로 선택한 빌드는 local-licensed 분류의 JAR에 추가 자료가 포함된다. 배포 권한을 확인해야 한다. 전체 SNOMED CT, 전국 단위 의약품·치료재료 EDI 및 모든 기관의 자체 코드는 포함하지 않는다.
+
+## 자동 수집과 갱신
+
+[Refresh public terminology](.github/workflows/update.yml)는 매주 월요일 한국시간 05시 17분에 실행하도록 예약했다. GitHub Actions에서 main을 대상으로 직접 실행할 수도 있다. 공개 출처는 [이용 조건](sources/NOTICE.md)의 심평원 상병마스터, 의료행위 통계, 국립소록도병원 의약품정보, UCUM Essence다. 기준 시점의 수록량은 위 표를 따르며 이후 추가된 판은 releases 아래의 release.json에 기록한다.
+
+1. 공개 자료의 배포일 또는 UCUM 판과 SHA-256을 확인한다. 동일하면 추가하지 않는다. 기존 판의 내용 변경, 판 역행, 예상과 다른 형식, 국내 자료의 이용 조건 변경 또는 기준 건수의 90~125%를 벗어나는 경우 중단한다.
+2. 새 판을 별도 디렉터리에 정리하고 기존 판을 보존한다. 새 상병기호에 과거 매핑을 자동 상속하지 않는다. 새 의료행위 통계는 원문 배포일을 판으로 사용한다.
+3. 카탈로그 생성과 테스트, 구조·서식 검사, JAR 빌드가 모두 성공한 경우에만 releases 변경분을 main에 푸시한다. 원격이 먼저 바뀌거나 브랜치 정책이 거부하면 덮어쓰지 않는다.
+
+로컬 재현 명령은 `python3 -B scripts/collect.py` 다음 `./gradlew check ktlintCheck jar`다. 고정판 FHIR, KR Core, UCUM 예시 표, 레거시와 별도 계약이 필요한 LOINC 전체판은 이 작업에서 갱신하지 않는다. 예약 작업에는 환자 자료, 운영 DB 연결, 개인 액세스 토큰이 필요하지 않다.
+
+조회 계약은 `us.myong.openhealth.domain.code.port.CodeCatalog`다. 기본 구현은 Terminology이고, [JDBC 어댑터](https://github.com/hwajin-me/openhealth-infrastructure-db-code)는 같은 검색 규칙을 사용한다. 새 JAR을 애플리케이션이 채택하고 DB에 설치·활성화하는 시점은 별도로 관리한다.

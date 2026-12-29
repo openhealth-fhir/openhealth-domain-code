@@ -124,7 +124,7 @@ def generate(inputs, root):
 
 
 if __name__ == '__main__':
-    folders = [Path('data')]
+    folders = [Path('data')] + sorted(p.parent for p in Path('releases').glob('*/release.json'))
     for version in sys.argv[1:]:
         if not re.fullmatch(r'[0-9]+[.][0-9]+(?:[.][0-9]+)?',version):
             raise ValueError('invalid release version')

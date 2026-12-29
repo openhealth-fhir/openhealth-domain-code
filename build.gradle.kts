@@ -25,7 +25,7 @@ val releases =
         .orEmpty()
 require(releases.all { it.matches(Regex("[0-9]+[.][0-9]+([.][0-9]+)?")) })
 val generateCatalog by tasks.registering(Exec::class) {
-    inputs.files(fileTree("data"), file("scripts/generate.py"))
+    inputs.files(fileTree("data"), fileTree("releases"), file("scripts/generate.py"))
     inputs.property("releases", releases)
     releases.forEach { inputs.dir("local-releases/loinc-$it") }
     outputs.dir(catalog)
@@ -56,7 +56,7 @@ tasks.matching { it.name.startsWith("runKtlint") && it.name.endsWith("MainSource
 tasks.test { maxHeapSize = "1400m" }
 
 val testCatalogGenerator by tasks.registering(Exec::class) {
-    commandLine("python3", "-B", "scripts/test_catalog.py")
+    commandLine("python3", "-B", "-m", "unittest", "discover", "-s", "scripts")
 }
 tasks.check { dependsOn(testCatalogGenerator) }
 

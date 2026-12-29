@@ -28,7 +28,7 @@ class TerminologyTest :
             val code = CodeKey(hira, "20260331", "A000")
             t.localized(code, "ko-KR").size shouldBe 2
             t
-                .search("Classical cholera", "en-US", hira)
+                .search("Classical cholera", "en-US", hira, code.version)
                 .single()
                 .term.key shouldBe code
             t.restrictions(code.copy(code = "A00"))?.incomplete shouldBe true
