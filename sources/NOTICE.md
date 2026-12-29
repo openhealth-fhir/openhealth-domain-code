@@ -1,0 +1,10 @@
+# Sources and attribution
+
+- 건강보험심사평가원, [상병마스터 2026-03-31](https://www.data.go.kr/data/15067467/fileData.do), 공공누리 제1유형. KCD 9차 개정을 반영한 심평원 청구용 기호, 한글명, 영문명, 완전코드·주상병 제한 표지를 추출하고 동일 기호의 명칭을 묶었다. 기관의 보증을 의미하지 않는다.
+- 건강보험심사평가원, [의료행위별 의료기관종별 건강보험 진료 통계 2025-12-31](https://www.data.go.kr/data/15051061/fileData.do), 공공누리 제1유형. 관측된 5자리 행위코드만 추출했다. [공공누리 이용조건](https://www.kogl.or.kr/info/license.do).
+- 보건복지부 국립소록도병원, [의약품정보 2024-08-29](https://www.data.go.kr/data/3069474/fileData.do). 약품·주성분·효능 코드, 원문 명칭, 종료 표지를 추출했다.
+- [HL7 Korea KR Core](https://www.hl7korea.or.kr/fhir/krcore/) 배포본의 complete CodeSystem 7종. 명칭과 배포 버전을 보존했다.
+- [HL7 FHIR R4](https://hl7.org/fhir/R4/downloads.html) and [R5](https://hl7.org/fhir/R5/downloads.html), definitions.json.zip, valuesets.json. HL7 International, [FHIR licensing and third-party rights](https://hl7.org/fhir/license.html). This library extracts codes and names from CodeSystems and selected ValueSet references. HL7 does not endorse this work.
+- LOINC® copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee. All rights reserved. [LOINC Copyright Notice and License](https://loinc.org/kb/license/). FHIR ValueSet references and local designations are not an official LOINC release or official translations.
+- UCUM copyright © Regenstrief Institute, Inc. All rights reserved. [UCUM License](https://ucum.org/license) is included in UCUM-LICENSE.md, including the warranty disclaimer. The [UCUM Essence 2.3 and common-unit examples](https://github.com/ucum-org/ucum) were indexed for lookup. The example table is copyright © 1999–2020 Regenstrief Institute, Inc. and The UCUM Organization. Prefixes and old worksheet spellings use separate local namespaces.
+- OpenHealth domain and legacy application snapshots. The three pre-existing SNOMED CT laterality references and DICOM modality identifiers retain their original systems. [SNOMED International](https://www.snomed.org/get-snomed) and [DICOM](https://www.dicomstandard.org/) terms apply to their respective material.
